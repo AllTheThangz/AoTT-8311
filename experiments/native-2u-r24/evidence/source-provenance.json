@@ -1,0 +1,16 @@
+{
+  "reference_tree": "prpl-foundation/intel/linux",
+  "reference_branch": "intel-4.9.276",
+  "reference_archive_sha256": "2bf5f717ed50920fa267d986c1bfa2103ea0dc6d03262897fb07c8fdbe62c869",
+  "stable_target": "4.9.308",
+  "compiler": "GCC 8.3 MIPS o32 big-endian",
+  "reconstruction_limit": "Not the original vendor SDK. Reference tree assembly also requires upstream archives, stable patches and vendor-specific baseline corrections. These patches alone are not a fully reproducible SDK.",
+  "vendor_sdk": "1.18.1_20230315",
+  "header_reference": "public AVM PRX 4.9 source releases and public MaxLinear Linux revision 6463c1d73b4a4da0ef11adce522fd8936a036785",
+  "stock_datapath_version_components": [
+    1,
+    0,
+    0,
+    124
+  ]
+}

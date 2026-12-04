@@ -1,0 +1,134 @@
+{
+  "status": "native_2u_provisioned_local_handoff_pass_physical_transport_unqualified",
+  "firmware": "AoTT-8311-v3r24",
+  "kernel": "4.9.308+",
+  "hardware_family": "PRX126",
+  "stock_kernel_preserved": true,
+  "stock_bootcore_preserved": true,
+  "stock_kernel_sha256": "d66b24cf873cc1071a3aa2d155bf677f503f10d221513e469083f8a591f6b96c",
+  "module_sha256": "081a3e39172b9d98fa9de3188cbbc21b76f7222df6ed21092b7e2aeffce11a92",
+  "module_layout_bytes": 352,
+  "compiler_generated_import_crcs": {
+    "module_layout": "bef3c5df",
+    "param_ops_bool": "2ff389a6",
+    "ethtool_op_get_link": "6a6c4ab6",
+    "module_put": "e832587f",
+    "try_module_get": "be23ad22",
+    "__per_cpu_offset": "341dbfa3",
+    "dev_get_by_name": "803fa888",
+    "init_net": "a86d90c9",
+    "of_machine_is_compatible": "d31ccb06",
+    "synchronize_net": "609f1c7e",
+    "unregister_netdev": "690dae6d",
+    "dp_xmit": "5c4bb9fc",
+    "kfree_skb": "490ba30e",
+    "skb_pad": "e597c0c8",
+    "dp_net_dev_get_ss_stat_strings": "7d5f119e",
+    "skb_pull": "8d981a83",
+    "netif_rx": "47e287c1",
+    "__dev_kfree_skb_any": "f9216c86",
+    "eth_type_trans": "889bff50",
+    "free_netdev": "e5e470cb",
+    "register_netdev": "85a259dd",
+    "dp_register_dev_ext": "be1c1e13",
+    "dp_alloc_port_ext": "5dcfd275",
+    "get_random_bytes": "79aa04a2",
+    "snprintf": "b81960ca",
+    "alloc_etherdev_mqs": "9226fcc0",
+    "dp_rx_enable": "6f01ce0d",
+    "__local_bh_enable_ip": "3c3fce39",
+    "_raw_spin_lock": "ce1e4b78",
+    "dp_set_mtu_size": "7bd7d16c",
+    "dp_net_dev_get_ethtool_stats": "4b10b0ea",
+    "dp_set_bp_attr": "80d3c669",
+    "gsw_api_kclose": "b259f3b0",
+    "gsw_api_kioctl": "1a99704f",
+    "gsw_api_kopen": "eee4b44f",
+    "dp_net_dev_get_ss_stat_strings_count": "b530cf96",
+    "printk": "27e1a049",
+    "dp_register_subif_ext": "a083cef9",
+    "__stack_chk_fail": "db7305a1",
+    "memset": "2bc95bd4",
+    "__stack_chk_guard": "8f678b07",
+    "memcpy": "11f7ce5e"
+  },
+  "crc_matches": 42,
+  "clean_module_rebuild_byte_identical": true,
+  "stock_modules_unchanged": 100,
+  "stock_kernel_import_checks": 2470,
+  "stage_mock_scenarios": 21,
+  "host_and_mips_mock_scenarios": 408,
+  "hardware_module_loaded": true,
+  "native_datapath_registration": {
+    "port": 6,
+    "endpoints": [
+      {
+        "name": "VANI0",
+        "bridge_port": 12,
+        "subif": "0x0000"
+      },
+      {
+        "name": "VUNI0_0",
+        "bridge_port": 13,
+        "subif": "0x0100"
+      },
+      {
+        "name": "VUNI0_1",
+        "bridge_port": 14,
+        "subif": "0x0200"
+      },
+      {
+        "name": "VUNI0_us",
+        "bridge_port": 15,
+        "subif": "0x0300"
+      },
+      {
+        "name": "VUNI0_2",
+        "bridge_port": 16,
+        "subif": "0x0400"
+      }
+    ]
+  },
+  "mib": {
+    "class_11_instances": [
+      257,
+      258
+    ],
+    "class_264_second_instance": 258,
+    "second_uni_queue_ids": [
+      "0x0088",
+      "0x0089",
+      "0x008a",
+      "0x008b",
+      "0x008c",
+      "0x008d",
+      "0x008e",
+      "0x008f"
+    ],
+    "second_uni_query_errorcode": 0,
+    "second_uni_administrative_state": 0,
+    "second_uni_operational_state": 0,
+    "upload_enabled": true,
+    "separate_olt_gem_provisioned": true,
+    "native_bridge_forwarding_state": true,
+    "original_identity_and_prior_records_preserved": true
+  },
+  "local_handoff": {
+    "bytes": 64,
+    "exact_match": true,
+    "from": "VUNI0_0",
+    "to": "VANI0",
+    "scope": "native driver local software handoff, not physical or GEM forwarding"
+  },
+  "remaining": [
+    "bidirectional native datapath and physical host link isolation",
+    "multicast upper-device mapping",
+    "persistent safe startup and recovery"
+  ],
+  "native_multicast_warning": "missing master upper net device for VUNI0_1",
+  "persistent_config_changed": false,
+  "bank_A_committed": false,
+  "production_ready": false,
+  "firmware_images_distributed": false,
+  "raw_live_records_included": false
+}

@@ -1,0 +1,5 @@
+# Temporary lab mapping only. Do not commit or apply on boot.
+config device 'uni2'
+    option name 'VUNI0_0'
+    option multicast_name 'VUNI0_1'
+    option broadcast_name 'VUNI0_2'

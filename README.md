@@ -626,3 +626,8 @@ AoTT-8311 is an independent community project, not an official vendor or ISP rel
 
 **AoTT-8311 | v2r9 privately hardware-qualified and committed on one PRX126 | enhanced-r8 recovery bank preserved | further features in source development**
 
+
+
+## Native two-UNI engineering checkpoint
+
+See [R24 native two-UNI bench source and evidence](experiments/native-2u-r24/README.md). Native OMCI provisioning and local handoff passed; physical host transport, multicast and persistent startup remain unqualified. This is not a released firmware image.
