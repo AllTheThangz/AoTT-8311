@@ -27,3 +27,7 @@ This correction has not been loaded on the ONU. The R24 driver remains pinned
 and must not be force-unloaded. Hardware bridge membership, DHCP discovery
 return path, multicast, host-side tagged separation, and reboot persistence
 remain admission requirements. No new firmware revision is assigned here.
+
+## R25 bench candidate
+
+The corrected source was packaged for the next guarded hardware test as R25. The public source plus correction patch reproduces its linked module byte-for-byte. The stock kernel and bootcore are unchanged; the reviewed installer writes only the inactive root filesystem and passed 17 offline stage-tail fault scenarios. All 42 imported CRCs and 408 mock scenarios passed. Hardware forwarding and safe persistence are not yet verified. See r25-bench-validation.json. No firmware binary or active configuration is distributed.

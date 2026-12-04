@@ -1,0 +1,22 @@
+{
+  "status": "R25_OFFLINE_TRIPLE_CHECK_PASS_HARDWARE_TEST_REQUIRED",
+  "revision": "R25",
+  "archive_sha256": "7a58c0cd8752947d0bcf858aeb007d7e77147b8baf1fe16737d8104f5ca131c3",
+  "module_sha256": "7c246e49e0328696c3755a2246b78430a4b24bc02e4d148f51ba1a7c0ddbc8cb",
+  "stock_kernel_unchanged": true,
+  "stock_bootcore_unchanged": true,
+  "rootfs_only_stage": true,
+  "rootfs_margin_bytes": 352256,
+  "required_imports_matched": 42,
+  "stock_modules_preserved": 100,
+  "stock_kernel_import_records_matched": 2470,
+  "profile_records_checked": 279,
+  "stage_fault_scenarios_passed": 17,
+  "host_mips_regressions_passed": 408,
+  "published_source_patch_rebuild_byte_identical": true,
+  "pre_reboot_owner_hold_confirmation": true,
+  "hardware_tested": false,
+  "stage_authorized": false,
+  "device_writes": false,
+  "production_ready": false
+}
