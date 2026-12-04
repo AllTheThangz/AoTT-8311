@@ -1,0 +1,47 @@
+{
+  "status": "R27_OFFLINE_INTEGRATED_GUARDED_BENCH_READY_FOR_OWNER_REVIEW",
+  "revision": "R27",
+  "archive_sha256": "ff83926da8bde66c2db0824d6084fff20a5cd58767cfa8490e248ff0bd0d04aa",
+  "components": {
+    "kernel": {
+      "bytes": 2274800,
+      "sha256": "d66b24cf873cc1071a3aa2d155bf677f503f10d221513e469083f8a591f6b96c"
+    },
+    "bootcore": {
+      "bytes": 5426656,
+      "sha256": "e99e25332bdcb3c9b0447abad1be9b1e54511b6bda99f2b51ae2499db5b905a4"
+    },
+    "rootfs": {
+      "bytes": 5869568,
+      "sha256": "edb5ac1e4ae3b5938683d879623b86e16e00a8843b125269734d76b881a8f89a"
+    }
+  },
+  "module_sha256": "22bf9c9dc28c1c77e9ffffae240c119018329f5c710c86f64b8b7db10265ac8d",
+  "guard_sha256": "759c246a346cbded19bc5809171fd6bf23a59b5965885e5e3ef39a05e1cb4bcd",
+  "qos_relinked_sha256": "f8bd2d82b8f9e82905e01a5bc04b78b48834428c69d4e5232102d77b8e519f73",
+  "profile_sha256": "c16a97665b7ed61265680f4697d09835aa9c1b89a91feadbe6b38862158a7d5e",
+  "vuni_import_records_matched": 55,
+  "guard_import_records_matched": 12,
+  "stock_kernel_import_records_matched": 2470,
+  "stock_modules_byte_identical": 99,
+  "rootfs_margin_bytes": 352256,
+  "profile_records_checked": 283,
+  "shutdown_host_mips_tests": 112,
+  "shutdown_readback_test_groups": 4,
+  "stage_fault_scenarios_passed": 17,
+  "shutdown_module_clean_rebuild_byte_identical": true,
+  "kernel_bootcore_preserved": true,
+  "rootfs_only_stage": true,
+  "pre_admission_readback_hook": true,
+  "auto_vuni_load": false,
+  "auto_2u": false,
+  "auto_shutdown": false,
+  "auto_commit": false,
+  "hardware_tested": false,
+  "physical_transport_implemented": false,
+  "warm_reboot_qualified": false,
+  "secondary_dependency_removal_qualified": false,
+  "device_writes": false,
+  "stage_authorized": false,
+  "production_ready": false
+}

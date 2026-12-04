@@ -53,6 +53,26 @@ restored service.
 
 See [warm-reset audit](warm-reset-audit/README.md) and
 [shutdown candidate](warm-reset-audit/shutdown-candidate/README.md) for the
-native teardown candidate and independent hardware readback gate. The latest
-shutdown source is not integrated into a new flash image; hardware release,
+native teardown candidate and independent hardware readback gate. The shutdown source has since been integrated into R27; hardware release,
 secondary dependency removal and warm-reset reliability remain unqualified.
+
+
+## R27 integrated guarded bench candidate
+
+The R26 native QoS guard and the stock-ABI native shutdown candidate have
+been assembled into one private R27 test image. The original kernel and
+bootcore are byte-identical; the new native VUNI module matches all 55
+imported version records and the guard matches all 12. The independent
+archive audit checks the actual packaged kernel export table, stock module
+inventory, profile and relink semantics. The stage-only writer passed 17
+fault scenarios against fake volumes using stock MIPS ash. The guarded
+trial observer includes a pre-admission native readback; subsequent admitted
+and released captures must belong to that same boot.
+
+This is an offline-qualified bench image, not a production release. The
+stock reset handler is unchanged. Secondary OMCI/TC dependency removal,
+permanent forwarding on hardware, physical SFP+ VLAN separation, multicast
+and reliable warm reset remain unqualified. VUNI admission stays manual and
+no flash or reboot was performed during assembly. See
+[r27-bench-validation.json](r27-bench-validation.json). No vendor binaries,
+private device configuration or live readback data are published.
