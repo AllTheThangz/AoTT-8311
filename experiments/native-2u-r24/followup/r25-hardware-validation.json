@@ -1,0 +1,114 @@
+{
+  "status": "R25_NATIVE_2U_RECIPROCAL_HARDWARE_BRIDGE_MEMBERSHIP_PASS_HOST_DELIVERY_UNQUALIFIED",
+  "firmware": "AoTT-8311-v3r25",
+  "kernel": "4.9.308+",
+  "module_sha256": "7c246e49e0328696c3755a2246b78430a4b24bc02e4d148f51ba1a7c0ddbc8cb",
+  "trial_hold_confirmed": true,
+  "all_five_native_endpoints_registered": true,
+  "me11_second_uni": {
+    "instance": 258,
+    "errorcode": 0,
+    "upload": true,
+    "administrative_state": 0,
+    "operational_state": 0
+  },
+  "secondary_gem_provisioned": true,
+  "native_domains": {
+    "unicast": {
+      "id": 0,
+      "mask": 11
+    },
+    "multicast": {
+      "id": 2,
+      "mask": 0
+    },
+    "upstream": {
+      "id": 5,
+      "mask": 1
+    },
+    "broadcast": {
+      "id": 3,
+      "mask": 0
+    }
+  },
+  "hardware_bridge_membership": {
+    "primary": {
+      "fid": 1,
+      "uni_port": 3,
+      "gem_port": 15,
+      "uni_members": [
+        15
+      ],
+      "gem_members": [
+        3
+      ]
+    },
+    "secondary": {
+      "fid": 3,
+      "uni_port": 9,
+      "gem_port": 17,
+      "uni_members": [
+        17
+      ],
+      "gem_members": [
+        9
+      ]
+    },
+    "checked_all_16_map_words": true,
+    "reciprocal": true,
+    "cross_service_membership": false
+  },
+  "discovery_probe": {
+    "discover_sent": 1,
+    "request_sent": 0,
+    "matching_offer_on_vani": 0,
+    "result": "INCONCLUSIVE",
+    "lease_accepted": false,
+    "route_changed": false
+  },
+  "downstream_observation": {
+    "interval_seconds": 3.28,
+    "secondary_gem_rx_good": [
+      304,
+      308
+    ],
+    "secondary_vuni_tx_good": [
+      303,
+      307
+    ],
+    "cqm_dequeue_24": [
+      311,
+      315
+    ],
+    "observed_dma_ingress_6": [
+      157,
+      157
+    ],
+    "vani_rx": [
+      0,
+      0
+    ],
+    "vuni_rx": [
+      6,
+      6
+    ],
+    "interpretation": "Four additional packets reached the secondary VUNI switch egress and CQM dequeue port 24; no VANI0 delivery. Ingress port 6 is monitored, but exact hardware re-insertion path is not independently established."
+  },
+  "dma": {
+    "dequeue_port": 24,
+    "controller": 2,
+    "channel": 1,
+    "channel_on": true,
+    "descriptor_count": 8
+  },
+  "remaining": [
+    "native downstream reinsertion or CPU delivery after CQM dequeue24",
+    "matching DHCP response to VANI0",
+    "physical SFP+ separation",
+    "multicast upper-device mapping",
+    "persistent boot activation"
+  ],
+  "persistent_config_committed": false,
+  "flash_writes_during_test": false,
+  "production_ready": false
+}

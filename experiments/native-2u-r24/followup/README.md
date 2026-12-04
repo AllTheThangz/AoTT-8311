@@ -31,3 +31,7 @@ remain admission requirements. No new firmware revision is assigned here.
 ## R25 bench candidate
 
 The corrected source was packaged for the next guarded hardware test as R25. The public source plus correction patch reproduces its linked module byte-for-byte. The stock kernel and bootcore are unchanged; the reviewed installer writes only the inactive root filesystem and passed 17 offline stage-tail fault scenarios. All 42 imported CRCs and 408 mock scenarios passed. Hardware forwarding and safe persistence are not yet verified. See r25-bench-validation.json. No firmware binary or active configuration is distributed.
+
+## R25 hardware results
+
+The corrected domain IDs and masks were verified on the running stock kernel. Native OMCI instance 258 and its distinct GEM were provisioned. Both directions of the secondary bridge membership are now present in the actual switch table, with no cross-service members. A discovery-only DHCP test returned no matching offer on the virtual host endpoint. During a 3.28-second observation, four downstream packets appeared at the secondary switch egress and dequeue port 24, but no additional packets arrived at VANI0. The exact downstream reinsertion/CPU delivery mechanism remains unqualified. See r25-hardware-validation.json. No persistent configuration or flash changes were performed in this hardware test.
