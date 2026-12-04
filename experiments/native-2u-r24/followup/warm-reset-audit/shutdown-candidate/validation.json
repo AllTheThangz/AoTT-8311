@@ -1,0 +1,30 @@
+{
+  "status": "SHUTDOWN_CANDIDATE_OFFLINE_QUALIFIED_HARDWARE_VALIDATION_REQUIRED",
+  "compiled_module_sha256": "22bf9c9dc28c1c77e9ffffae240c119018329f5c710c86f64b8b7db10265ac8d",
+  "stock_and_guard_version_records_matched": 55,
+  "clean_rebuild_byte_identical": true,
+  "native_shutdown_transaction_host_mips_tests": 36,
+  "native_shutdown_adapter_host_mips_tests": 76,
+  "existing_lifecycle_and_callback_host_mips_tests": 412,
+  "readback_test_groups": 4,
+  "live_cold_baseline_parsed": {
+    "dpm_ports": 12,
+    "dequeue_ports": 6,
+    "displayed_qmap_keys": 391,
+    "dma_channels": 14,
+    "direct_gsw_bridge_reports": 10
+  },
+  "original_kernel_preserved": true,
+  "original_bootcore_preserved": true,
+  "stock_reset_handler_modified": false,
+  "stock_dpm_deallocation_error_handling_modified": false,
+  "native_reboot_notifier_can_veto_reboot": false,
+  "actual_secondary_dependency_removal_qualified": false,
+  "hardware_release_verified": false,
+  "warm_reboot_fixed_on_hardware": false,
+  "r26_archive_unchanged": true,
+  "new_revision_created": false,
+  "device_writes": false,
+  "module_loaded": false,
+  "reboot_performed": false
+}

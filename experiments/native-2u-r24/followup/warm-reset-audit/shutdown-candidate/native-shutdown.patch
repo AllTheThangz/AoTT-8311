@@ -1,0 +1,61 @@
+--- a/driver/intel_pon_hgu_vuni.c
++++ b/driver/intel_pon_hgu_vuni.c
+@@ -5,6 +5,9 @@
+  */
+ #include <linux/version.h>
+ #include <linux/module.h>
++#include <linux/reboot.h>
++#include <linux/rtnetlink.h>
++#include <linux/string.h>
+ #include <linux/of.h>
+ #include <net/net_namespace.h>
+ #include <linux/interrupt.h>
+@@ -781,6 +784,8 @@
+  * OFFLINE PROTOTYPE: full vendor ABI qualification is mandatory before
+  * producing or loading a .ko. The physical forwarding path is unproven.
+  */
++#include "aott_vuni_shutdown_native.inc"
++
+ static int __init aott_stock_vuni_init(void)
+ {
+     struct net_device *dev, *lct;
+@@ -844,8 +849,15 @@
+     BUILD_BUG_ON(offsetof(dp_subif_t, subif) != 124);
+ 
+ 
++    BUILD_BUG_ON(sizeof(struct dp_port_prop)!=44);
++    BUILD_BUG_ON(offsetof(struct dp_port_prop,owner)!=12);
++    BUILD_BUG_ON(offsetof(struct dp_port_prop,num_subif)!=16);
++    BUILD_BUG_ON(offsetof(struct dp_port_prop,status)!=28);
++    BUILD_BUG_ON(offsetof(struct dp_port_prop,deq_port_num)!=40);
+     if (!bench_enable)
+         return -EPERM;
++    if(shutdown_state || shutdown_failed_step!=-1 || shutdown_port!=-1)
++        return -EINVAL;
+     if (!of_machine_is_compatible("intel,prx126-sfp-pon"))
+         return -ENODEV;
+     if (aott_txn.state != AOTT_VUNI_IDLE)
+@@ -877,6 +889,11 @@
+         ret = -ENODEV;
+         goto release_host;
+     }
++    ret=register_reboot_notifier(&aott_vuni_restart_nb);
++    if(ret){
++        module_put(THIS_MODULE);
++        goto release_host;
++    }
+     snprintf(g_intel_vuni_module[0].name,
+              sizeof(g_intel_vuni_module[0].name), "aott-vuni00");
+     ret = aott_vuni_txn_start(&aott_txn, &aott_vuni_ops, aott_host);
+@@ -888,6 +905,11 @@
+         return 0;
+     }
+     if (ret) {
++        if(unregister_reboot_notifier(&aott_vuni_restart_nb)){
++            /* Never free possibly registered notifier text. */
++            pr_err("AoTT: reboot notifier removal uncertain; module pinned\n");
++            return 0;
++        }
+         module_put(THIS_MODULE);
+         goto release_host;
+     }
