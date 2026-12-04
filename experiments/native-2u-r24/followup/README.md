@@ -1,0 +1,29 @@
+# Bridge-domain correction (offline validated, not yet loaded)
+
+R24 successfully registered and provisioned the second Ethernet UNI, but a
+single DHCP discovery-only test on the native virtual endpoint produced no
+matching offer. The driver reported one successful transmit; this did not
+establish GEM delivery. The hardware bridge-port map for the secondary
+unicast endpoint was empty, while its GEM had the reverse membership.
+
+The live stock driver uses the seven-domain ABI: unicast UNI 0, unicast ANI 1,
+multicast 2, broadcast 3 and 4, upstream 5, IP host 6. The older five-domain
+header assigned incorrect IDs. In particular, the unicast member mask 0x05
+did not contain domain 1. The archived AVM vendor header and VUNI source agree
+with the observed stock domain IDs. The patch restores the seven-domain
+header and the reference VUNI unicast mask 0x0b.
+
+The corrected module compiles against the same reconstructed stock ABI,
+matches all 42 imported CRCs, and passes 204 scenarios on each of host and
+emulated MIPS. Numeric domain IDs and masks are tested directly, independent
+of symbolic enum ordering. No switch registers were changed.
+
+To review or test the source change offline, copy the experiment directory
+to a scratch workspace, apply the patch there with patch -p1, and run
+python3 tests/run.py. The tested R24 source above remains unchanged except
+for non-semantic publication whitespace.
+
+This correction has not been loaded on the ONU. The R24 driver remains pinned
+and must not be force-unloaded. Hardware bridge membership, DHCP discovery
+return path, multicast, host-side tagged separation, and reboot persistence
+remain admission requirements. No new firmware revision is assigned here.

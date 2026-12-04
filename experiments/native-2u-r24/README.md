@@ -41,3 +41,5 @@ on boot. The hardware experiment used a temporary identity-preserving MIB and
 uncommitted configuration. A recovery bank remained committed. No private
 device data, live configuration, raw logs, flash images, or vendor binaries
 are included here. The existing release metadata is unchanged.
+
+See [the bridge-domain follow-up](followup/README.md) for the offline-qualified correction to the first forwarding blocker.

@@ -1,0 +1,54 @@
+{
+  "status": "DOMAIN_CORRECTION_OFFLINE_QUALIFIED",
+  "module_sha256": "7c246e49e0328696c3755a2246b78430a4b24bc02e4d148f51ba1a7c0ddbc8cb",
+  "stock_kernel_sha256": "d66b24cf873cc1071a3aa2d155bf677f503f10d221513e469083f8a591f6b96c",
+  "required_imports_matched": 42,
+  "embedded_versions_exact": true,
+  "mock_tests_per_arch": 204,
+  "architectures": [
+    "host",
+    "mips"
+  ],
+  "hardware_tested": false,
+  "domain_contract": {
+    "vuni_unicast": {
+      "id": 0,
+      "mask": 11
+    },
+    "vuni_multicast": {
+      "id": 2,
+      "mask": 0
+    },
+    "vuni_upstream": {
+      "id": 5,
+      "mask": 1
+    },
+    "vuni_broadcast": {
+      "id": 3,
+      "mask": 0
+    }
+  },
+  "firmware_revision_changed": false,
+  "device_writes": false,
+  "hardware_observation": {
+    "primary_unicast_domain": 0,
+    "primary_unicast_members": 19,
+    "native_pon_unicast_domain": 1,
+    "native_pon_unicast_members": 67,
+    "native_multicast_domain": 2,
+    "native_upstream_domain": 5,
+    "old_vuni_unicast_members": 5,
+    "old_vuni_hardware_bridge_port_map_empty": true,
+    "native_pon_reverse_bridge_member_present": true
+  },
+  "dhcp_probe": {
+    "discover_submitted": 1,
+    "dhcp_request_sent": 0,
+    "matching_offer_received": false,
+    "vuni_tx_success_counter_delta": 1,
+    "gem_software_tx_counter_delta": 0,
+    "inconclusive_hardware_offload_capture": true,
+    "primary_service_config_changed": false
+  },
+  "interpretation": "The older five-domain header omitted the unicast ANI domain. Archived seven-domain source and live stock domain values agree. The corrected driver includes the unicast ANI in its domain membership; actual bidirectional hardware forwarding remains to be tested."
+}

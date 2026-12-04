@@ -1,0 +1,83 @@
+--- a/driver/intel_pon_hgu_vuni.c
++++ b/driver/intel_pon_hgu_vuni.c
+@@ -21,7 +21,7 @@
+ 
+ 
+ #include <net/datapath_api.h>
+-#include <net/datapath_br_domain.h>
++#include "datapath_br_domain.h"
+ #include <net/switch_api/lantiq_gsw_api.h>
+ #include <linux/err.h>
+ #include "intel_pon_hgu_vuni.h"
+@@ -534,6 +534,7 @@
+ 
+ 		if (priv->extra_subif_domain == VUNI_BR_DOMAIN_UC)
+ 			data->domain_members = DP_BR_DM_MEMBER(DP_BR_DM_UC) |
++					       DP_BR_DM_MEMBER(DP_BR_DM_UCA) |
+ 					       DP_BR_DM_MEMBER(DP_BR_DM_BC1);
+ 		else if (priv->extra_subif_domain == VUNI_BR_DOMAIN_US)
+ 			data->domain_members = DP_BR_DM_MEMBER(DP_BR_DM_UC);
+@@ -790,6 +791,15 @@
+     BUILD_BUG_ON(offsetof(struct dp_bp_attr, en) != 8);
+     BUILD_BUG_ON(offsetof(struct sock, sk_napi_id) != 192);
+     BUILD_BUG_ON(offsetof(struct sock, sk_ll_usec) != 196);
++    /* The stock DPM uses the seven-domain ABI. Older headers silently
++     * excluded the unicast ANI/GEM and misclassified multicast/upstream. */
++    BUILD_BUG_ON(DP_BR_DM_UC != 0 || DP_BR_DM_UCA != 1);
++    BUILD_BUG_ON(DP_BR_DM_MC != 2 || DP_BR_DM_BC1 != 3);
++    BUILD_BUG_ON(DP_BR_DM_BC2 != 4 || DP_BR_DM_US != 5);
++    BUILD_BUG_ON(DP_BR_DM_IPH != 6);
++    BUILD_BUG_ON((DP_BR_DM_MEMBER(DP_BR_DM_UC) |
++                  DP_BR_DM_MEMBER(DP_BR_DM_UCA) |
++                  DP_BR_DM_MEMBER(DP_BR_DM_BC1)) != 0x0b);
+     BUILD_BUG_ON(sizeof(struct dp_rx_ring) != 248);
+     BUILD_BUG_ON(sizeof(struct dp_tx_ring) != 56);
+     BUILD_BUG_ON(sizeof(struct dp_dev_data) != 1104);
+--- /dev/null
++++ b/driver/datapath_br_domain.h
+@@ -0,0 +1,21 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++  *  Copyright (C) 2021 MaxLinear, Inc.
++  */
++#ifndef __DATAPATH_BR_DOMAIN_H
++#define __DATAPATH_BR_DOMAIN_H
++
++/*! @brief enum DP_SUBIF_BR_DM_TT
++ *  Specific domains for traffic types.
++ */
++enum DP_SUBIF_BR_DM_TT {
++	DP_BR_DM_UC = 0, /*!< Unicast UNI domain */
++	DP_BR_DM_UCA = 1, /*!< Unicast ANI domain */
++	DP_BR_DM_MC = 2, /*!< Multicast domain */
++	DP_BR_DM_BC1 = 3, /*!< Broadcast domain one */
++	DP_BR_DM_BC2 = 4, /*!< Broadcast domain two */
++	DP_BR_DM_US = 5, /*!< Upstream domain */
++	DP_BR_DM_IPH = 6, /*!< IP Host domain */
++};
++
++#endif
+--- a/tests/test_driver_callbacks.c
++++ b/tests/test_driver_callbacks.c
+@@ -41,7 +41,7 @@
+ #define DP_SUBIF_SWDEV (1U<<6)
+ #define DP_SUBIF_BR_DOMAIN (1U<<14)
+ #define DP_BR_DM_MEMBER(n) (1U<<(n))
+-enum {DP_BR_DM_UC,DP_BR_DM_MC,DP_BR_DM_BC1,DP_BR_DM_BC2,DP_BR_DM_US};
++#include "datapath_br_domain.h"
+ enum {VUNI_BR_DOMAIN_NO,VUNI_BR_DOMAIN_UC,VUNI_BR_DOMAIN_MC,VUNI_BR_DOMAIN_BC,VUNI_BR_DOMAIN_US};
+ #define EG_PMAC_F_PMAC 1U
+ #define IFNAMSIZ 16
+@@ -123,9 +123,11 @@
+  assert(data->flag_ops&DP_SUBIF_RX_FLAG);assert(!data->rx_en_flag);
+  if(!i)assert(data->flag_ops==(DP_SUBIF_VANI|DP_SUBIF_SWDEV|DP_SUBIF_RX_FLAG));
+  else{
+-  const int domains[]={-1,DP_BR_DM_UC,DP_BR_DM_MC,DP_BR_DM_US,DP_BR_DM_BC1};
++  const int domains[]={-1,0,2,5,3};
++  const unsigned masks[]={0,0x0b,0,0x01,0};
+   assert(data->flag_ops==(DP_SUBIF_BR_DOMAIN|DP_SUBIF_RX_FLAG));
+   assert(data->domain_id==(unsigned)domains[i]);
++  assert(data->domain_members==masks[i]);
+  }
+  f.attached|=bit;id->subif=17+16*i;return fail(step,2)?-1:0;
+ }
