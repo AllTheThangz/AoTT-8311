@@ -1,0 +1,133 @@
+--- a/driver/intel_pon_hgu_vuni.c
++++ b/driver/intel_pon_hgu_vuni.c
+@@ -26,6 +26,11 @@
+ #include <linux/err.h>
+ #include "intel_pon_hgu_vuni.h"
+ #include "aott_vuni_txn.h"
++/* Compiled exports of the boot-scoped native QoS guard. */
++extern int aott_qos_vuni_claim(unsigned int port);
++extern int aott_qos_vuni_release(unsigned int port);
++extern int aott_qos_vuni_ready(unsigned int port,unsigned int subif);
++
+ 
+ #include <dt-bindings/net/mxl,vuni.h>
+ 
+@@ -330,6 +335,26 @@
+     struct intel_vuni_priv *priv = netdev_priv(dev);
+     if (!aott_is_ready() || !priv->subif_registered)
+         return -EAGAIN;
++    {
++        /* The VANI has no default receive lookup of its own; validate its
++         * unicast peer. Every real VUNI subinterface must own a valid mode-2
++         * CPU return mapping before hardware RX can be enabled.
++         * ndo_open is serialized by RTNL. This path does not mutate QMAP. */
++        struct net_device *peer = priv->vani ? READ_ONCE(eth_dev[0][1]) : dev;
++        struct intel_vuni_priv *ppriv;
++        dp_subif_t actual = {0};
++        if (!peer)
++            return -EIO;
++        ppriv=netdev_priv(peer);
++        if (!ppriv->subif_registered ||
++            dp_get_netif_subifid(peer,NULL,NULL,NULL,&actual,0)!=DP_SUCCESS ||
++            actual.inst!=0 || actual.port_id!=ppriv->dp_subif.port_id ||
++            actual.subif!=ppriv->dp_subif.subif ||
++            !(actual.alloc_flag & DP_F_VUNI) || actual.lookup_mode!=2 ||
++            aott_qos_vuni_ready((unsigned int)actual.port_id,
++                                (unsigned int)actual.subif))
++            return -EIO;
++    }
+     if (dp_rx_enable(dev, dev->name, 1) != DP_SUCCESS)
+         return -EIO;
+     netif_tx_start_all_queues(dev);
+@@ -639,6 +664,8 @@
+         if (ret <= 0)
+             return AOTT_VUNI_UNCERTAIN;
+         aott_port = ret;
++        if (aott_qos_vuni_claim((unsigned int)aott_port))
++            return AOTT_VUNI_UNCERTAIN;
+         dev->dev_id = ret;
+         for (i=0; i<AOTT_VUNI_ENDPOINTS; i++) {
+             priv = netdev_priv(eth_dev[0][i]);
+@@ -724,6 +751,8 @@
+         ret = dp_alloc_port_ext(0, &g_intel_vuni_module[0], NULL,
+                                0, aott_port, NULL, NULL, DP_F_DEREGISTER);
+         if (ret != DP_SUCCESS)
++            return -EIO;
++        if (aott_qos_vuni_release((unsigned int)aott_port))
+             return -EIO;
+         aott_port = DP_FAILURE;
+         return 0;
+--- a/tests/test_driver_callbacks.c
++++ b/tests/test_driver_callbacks.c
+@@ -68,7 +68,7 @@
+ static struct fixture {
+  int fail,mode,relfail,alloc_seq;
+  unsigned allocated,attached,registered,policies;
+- bool port,device;
++ bool port,device,claim,claim_fail,release_fail;
+  unsigned assigned_checks,freed;
+ } f;
+ /* 1=definite, 2=partial vendor failure, 3=Linux fails after ndo_init. */
+@@ -97,6 +97,16 @@
+  assert(f.allocated==31&&!f.port&&pmac->eg_pmac.pmac==1);
+  f.port=true;return fail(5,2)?-1:9;
+ }
++static int aott_qos_vuni_claim(unsigned int port){
++ assert(f.port&&!f.device&&!f.attached&&port==9&&!f.claim);
++ if(f.claim_fail)return -1;
++ f.claim=true;return 0;
++}
++static int aott_qos_vuni_release(unsigned int port){
++ assert(!f.port&&!f.device&&!f.attached&&port==9&&f.claim);
++ if(f.release_fail)return -1;
++ f.claim=false;return 0;
++}
+ static int dp_register_dev_ext(int inst,struct module *owner,unsigned port,
+  dp_cb_t *cb,struct dp_dev_data *data,unsigned flags){
+  assert(!inst&&owner==&g_intel_vuni_module[0]&&port==9&&f.port&&data);
+@@ -105,7 +115,7 @@
+   if(f.relfail==6)return -1;
+   f.device=false;return 0;
+  }
+- assert(!flags&&!f.device&&cb&&cb->rx_fn&&data->max_ctp==6);
++ assert(!flags&&!f.device&&f.claim&&cb&&cb->rx_fn&&data->max_ctp==6);
+  f.device=true;return fail(6,2)?-1:0;
+ }
+ static int dp_register_subif_ext(int inst,struct module *owner,struct net_device *d,
+@@ -160,12 +170,12 @@
+  struct net_device pd={0};struct aott_vuni_txn t;int n=0;
+  reset(-1,0,-1);memset(&t,0,sizeof(t));
+  assert(!aott_vuni_txn_start(&t,&ops,&pd));
+- assert(t.state==AOTT_VUNI_READY&&f.allocated==31&&f.attached==31&&f.registered==31&&f.policies==30);
++ assert(f.claim&&t.state==AOTT_VUNI_READY&&f.allocated==31&&f.attached==31&&f.registered==31&&f.policies==30);
+  n++;
+  for(int i=0;i<5;i++){
+   reset(i,1,-1);memset(&t,0,sizeof(t));
+   assert(aott_vuni_txn_start(&t,&ops,&pd)<0&&t.state==AOTT_VUNI_ROLLED_BACK);
+-  assert(!f.allocated&&!f.port&&!f.device&&!f.attached&&!f.registered&&f.freed==(unsigned)i);n++;
++  assert(!f.claim&&!f.allocated&&!f.port&&!f.device&&!f.attached&&!f.registered&&f.freed==(unsigned)i);n++;
+  }
+  for(int i=5;i<16;i++){
+   reset(i,2,-1);memset(&t,0,sizeof(t));
+@@ -175,7 +185,7 @@
+  for(int i=7;i<12;i++)for(int mode=1;mode<=3;mode+=2){
+   reset(i,mode,-1);memset(&t,0,sizeof(t));
+   assert(aott_vuni_txn_start(&t,&ops,&pd)<0&&t.state==AOTT_VUNI_ROLLED_BACK);
+-  assert(!f.allocated&&!f.port&&!f.device&&!f.attached&&!f.registered&&f.freed==5);
++  assert(!f.claim&&!f.allocated&&!f.port&&!f.device&&!f.attached&&!f.registered&&f.freed==5);
+   assert(f.assigned_checks==(unsigned)(i-7+(mode==3)));n++;
+  }
+  for(int j=5;j<=10;j++){
+@@ -188,6 +198,12 @@
+   assert(aott_vuni_txn_start(&t,&ops,&pd)==1&&t.state==AOTT_VUNI_QUARANTINED);
+   assert(t.failed_step==i&&f.allocated==31&&!f.freed&&(f.attached&(1U<<(i-7))));n++;
+  }
++ reset(-1,0,-1);memset(&t,0,sizeof(t));f.claim_fail=true;
++ assert(aott_vuni_txn_start(&t,&ops,&pd)==1&&t.state==AOTT_VUNI_QUARANTINED);
++ assert(f.port&&!f.claim&&!f.device&&!f.attached&&f.allocated==31);n++;
++ reset(7,1,-1);memset(&t,0,sizeof(t));f.release_fail=true;
++ assert(aott_vuni_txn_start(&t,&ops,&pd)==1&&t.state==AOTT_VUNI_QUARANTINED);
++ assert(!f.port&&f.claim&&!f.device&&!f.attached&&f.allocated==31);n++;
+  reset(-1,0,-1);
+  printf("PASS: %d actual-callback scenarios; assigned subinterface IDs and quarantine ownership preserved\n",n);
+  return 0;
