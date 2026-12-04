@@ -628,6 +628,25 @@ AoTT-8311 is an independent community project, not an official vendor or ISP rel
 
 
 
-## Native two-UNI engineering checkpoint
+## Native two-UNI engineering checkpoint (2026-12-03)
 
-See [R24 native two-UNI bench source and evidence](experiments/native-2u-r24/README.md). Native OMCI provisioning and local handoff passed; physical host transport, multicast and persistent startup remain unqualified. This is not a released firmware image.
+Development-only source, not a production firmware release. The original
+4.9.308+ kernel and bootcore remain preserved.
+
+- [R24 native two-UNI bench](experiments/native-2u-r24/README.md): native
+  OMCI provisioning and local virtual endpoint handoff demonstrated.
+- [R25 bridge-domain and queue correction](experiments/native-2u-r24/followup/README.md):
+  reciprocal hardware bridge membership and a bounded matching DHCP
+  discovery/offer demonstrated with temporary queue correction. No DHCP
+  lease, physical host separation or persistent forwarding qualified.
+- [R26 QoS lifecycle guard](experiments/native-2u-r24/followup/qos-lifecycle-guard/README.md):
+  offline-qualified rootfs-only bench candidate; not flashed.
+- [Warm-reset investigation](experiments/native-2u-r24/followup/warm-reset-audit/README.md)
+  and [shutdown candidate](experiments/native-2u-r24/followup/warm-reset-audit/shutdown-candidate/README.md):
+  native teardown, independent readback and fault-injection tests.
+  Actual hardware release and warm-reboot reliability remain unqualified.
+
+Physical host separation, sustained bidirectional forwarding, multicast,
+dependency removal, and warm-reboot recovery are still admission requirements.
+No vendor firmware binaries, subscriber configurations or live device dumps
+are distributed by these source checkpoints.
